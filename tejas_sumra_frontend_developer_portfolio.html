@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tejas Sumra — Frontend Developer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .grid-bg {
+      background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .grid-bg {
+      background-image: radial-gradient(rgba(129, 140, 248, 0.16) 1px, transparent 1px);
+    }
+    .toast-enter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-exit {
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased overflow-x-hidden">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm font-bold shadow-sm">TS</span>
+        <span>Tejas Sumra</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
+        <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a>
+        <a href="#education" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Education</a>
+        <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+        >
+          <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors"
+        >
+          Hire Me
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Education</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative grid-bg border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Intro Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Frontend Developer · Bhavnagar, Gujarat</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Hi, I'm <span class="text-indigo-600 dark:text-indigo-400">Tejas Sumra</span>.
+              </h1>
+              <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+                I build clean, responsive web interfaces and connect modern frontends with backend APIs. Open-source contributor working on web UI and API integration for local AI tools.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors"
+              >
+                <span>View Projects</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+
+              <a
+                href="https://github.com/tejasthefigher"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm transition-colors"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <button
+                type="button"
+                data-copy="tejasthefighter09@gmail.com"
+                data-copy-label="Email copied to clipboard"
+                class="copy-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm transition-colors"
+              >
+                <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span>Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Code Profile Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-slate-900 text-slate-100 border border-slate-800 shadow-xl overflow-hidden">
+              <div class="flex items-center justify-between px-4 py-3 bg-slate-800/80 border-b border-slate-700/80">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                  <span class="ml-2 text-xs font-mono text-slate-400" id="profile-filename">tejas.config.js</span>
+                </div>
+                <div class="flex items-center gap-1 bg-slate-900/70 p-0.5 rounded-lg border border-slate-700">
+                  <button type="button" data-code-format="js" class="code-tab px-2 py-0.5 rounded text-xs font-mono font-semibold bg-indigo-600 text-white">JS</button>
+                  <button type="button" data-code-format="json" class="code-tab px-2 py-0.5 rounded text-xs font-mono font-semibold text-slate-400 hover:text-white">JSON</button>
+                </div>
+              </div>
+              <pre id="code-profile-body" class="p-5 text-xs font-mono leading-relaxed overflow-x-auto text-slate-200 whitespace-pre-wrap break-words"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-slate-200 dark:border-slate-800">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-4">
+          <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">About Me</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Focused on clean UI &amp; reliable integrations.</h2>
+        </div>
+        <div class="md:col-span-8 space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p>
+            I'm a Frontend Developer based in <strong class="text-slate-900 dark:text-white font-semibold">Bhavnagar, Gujarat</strong>, holding a <strong class="text-slate-900 dark:text-white font-semibold">Diploma in Information Technology</strong> from Gyanmanjari Innovative University.
+          </p>
+          <p>
+            My focus is crafting responsive, accessible web interfaces and wiring them cleanly to backend APIs. Through my open-source contribution to <strong class="text-slate-900 dark:text-white font-semibold">Emily-Agent23</strong>, I've worked hands-on with browser UI architecture and frontend-to-backend API integration for a privacy-first, offline AI voice agent.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Role</p>
+              <p class="mt-1 font-bold text-slate-900 dark:text-white">Frontend Developer</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Focus Areas</p>
+              <p class="mt-1 font-bold text-slate-900 dark:text-white">Web UI &amp; REST APIs</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Languages</p>
+              <p class="mt-1 font-bold text-slate-900 dark:text-white">English, Hindi, Gujarati</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section with Interactive Filter -->
+    <section id="skills" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-slate-200 dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">Technical Stack</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Skills &amp; Technologies</h2>
+        </div>
+
+        <div id="skill-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter skills by category">
+          <button type="button" data-filter="all" class="skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition-colors">All</button>
+          <button type="button" data-filter="frontend" class="skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition-colors">Frontend</button>
+          <button type="button" data-filter="frameworks" class="skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition-colors">Frameworks</button>
+          <button type="button" data-filter="api" class="skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition-colors">API &amp; Integration</button>
+          <button type="button" data-filter="tools" class="skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition-colors">Tools</button>
+        </div>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Featured Project Section -->
+    <section id="projects" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-slate-200 dark:border-slate-800">
+      <div class="mb-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">Open-Source Contribution</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Featured Project</h2>
+      </div>
+
+      <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <!-- Project Top Banner -->
+        <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800/70">
+              <span>Contributor · UI &amp; API Integration</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Emily-Agent23 — Local Offline AI Voice Agent</h3>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+              A 100% private, offline AI voice agent for PC control combining local speech-to-text, Ollama LLM reasoning, neural text-to-speech, and an interactive browser-based Graph Memory Explorer.
+            </p>
+          </div>
+
+          <a
+            href="https://github.com/Skyh-23/Emily-Agent23"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 text-sm font-semibold transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"></path>
+            </svg>
+            <span>View on GitHub</span>
+          </a>
+        </div>
+
+        <!-- Interactive Contribution Breakdown Tabs -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-4" role="tablist" aria-label="Emily-Agent23 Contribution Details">
+            <button type="button" data-project-tab="ui" class="project-tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white transition-colors">Web UI Development</button>
+            <button type="button" data-project-tab="api" class="project-tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">API Integration</button>
+            <button type="button" data-project-tab="arch" class="project-tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Project Ecosystem</button>
+          </div>
+
+          <div id="project-tab-panel" class="space-y-4"></div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">HTML5</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">CSS3</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">REST APIs</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Flask Web UI</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Git &amp; GitHub</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Education & Languages Section -->
+    <section id="education" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-slate-200 dark:border-slate-800">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Education Card -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-1">Education</p>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Diploma in Information Technology (IT)</h2>
+            <p class="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">Gyanmanjari Innovative University</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Bhavnagar, Gujarat, India</p>
+          </div>
+        </div>
+
+        <!-- Languages Card -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+              <path d="M2 12h20"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-1">Communication</p>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Languages Spoken</h2>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold">English</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold">Hindi</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold">Gujarati</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Direct Details -->
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">Get in Touch</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Let's build something together.</h2>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              Available for frontend development roles, freelance UI projects, and open-source collaborations.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Phone -->
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Phone</p>
+                <a href="tel:+919428287574" class="text-sm font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400">+91 9428287574</a>
+              </div>
+              <button type="button" data-copy="+91 9428287574" data-copy-label="Phone number copied" class="copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+                Copy
+              </button>
+            </div>
+
+            <!-- Email -->
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Email</p>
+                <a href="mailto:tejasthefighter09@gmail.com" class="block truncate text-sm font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400">tejasthefighter09@gmail.com</a>
+              </div>
+              <button type="button" data-copy="tejasthefighter09@gmail.com" data-copy-label="Email copied" class="copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+                Copy
+              </button>
+            </div>
+
+            <!-- Location -->
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Location</p>
+                <p class="text-sm font-bold text-slate-900 dark:text-white">Bhavnagar, Gujarat, India</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Quick Message Form -->
+        <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Send a Quick Message</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Drafts an email ready to send in your mail app or copy in one click.</p>
+
+          <form id="contact-form" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+                <input id="sender-name" type="text" required placeholder="Alex Patel" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+              <div>
+                <label for="sender-subject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Subject</label>
+                <input id="sender-subject" type="text" required placeholder="Frontend Developer Opportunity" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+            </div>
+
+            <div>
+              <label for="sender-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+              <textarea id="sender-message" rows="4" required placeholder="Hi Tejas, I'd love to discuss a frontend project with you..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+
+            <p id="form-error" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400"></p>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+                <span>Prepare Email</span>
+              </button>
+              <button id="copy-draft-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors">
+                <span>Copy Draft</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="form-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-sm text-emerald-800 dark:text-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span>Your email draft is ready for Tejas Sumra.</span>
+            <a id="mailto-launch" href="mailto:tejasthefighter09@gmail.com" class="shrink-0 inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+              Open Mail App
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <p>&copy; 2026 Tejas Sumra · Frontend Developer · Bhavnagar, Gujarat</p>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/tejasthefigher" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">GitHub</a>
+        <a href="mailto:tejasthefighter09@gmail.com" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Email</a>
+        <a href="#top" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-lg transition-all duration-200 toast-exit"></div>
+
+  <script>
+    (function () {
+      // --- State & Grounded Data ---
+      const SKILLS = [
+        { name: 'HTML5', category: 'frontend', detail: 'Semantic markup, accessible document structure, and clean layouts.' },
+        { name: 'CSS3', category: 'frontend', detail: 'Flexbox, CSS Grid, responsive breakpoints, and print-ready styles.' },
+        { name: 'JavaScript (ES6+)', category: 'frontend', detail: 'DOM manipulation, async/await, event-driven UI state, and fetch.' },
+        { name: 'React.js', category: 'frameworks', detail: 'Component-driven UI architecture, hooks, and reusable state.' },
+        { name: 'Tailwind CSS', category: 'frameworks', detail: 'Utility-first styling for fast, consistent responsive interfaces.' },
+        { name: 'Bootstrap', category: 'frameworks', detail: 'Grid systems and responsive UI components for rapid prototyping.' },
+        { name: 'REST API Integration', category: 'api', detail: 'Connecting frontend views to backend HTTP endpoints and JSON data.' },
+        { name: 'Frontend–Backend Sync', category: 'api', detail: 'Handling loading, error, and live UI updates across local services.' },
+        { name: 'Git & GitHub', category: 'tools', detail: 'Version control, pull requests, and open-source collaboration.' }
+      ];
+
+      const PROJECT_TABS = {
+        ui: {
+          title: 'Web UI Development (Graph Memory Explorer)',
+          summary: 'Contributed to the browser-based user interface inside graph_ui/ using HTML, CSS, and JavaScript to present Emily-Agent23\'s memory graph clearly.',
+          bullets: [
+            'Built clean, readable interface components for navigating entities and relationships.',
+            'Structured responsive frontend markup and styles for local browser usage.',
+            'Focused on clarity and usability for an offline-first desktop AI companion.'
+          ]
+        },
+        api: {
+          title: 'API Integration & Backend Communication',
+          summary: 'Implemented frontend-to-backend API integration connecting browser UI views with Emily-Agent23\'s local backend services.',
+          bullets: [
+            'Wired frontend data requests to local Flask graph visualization endpoints.',
+            'Handled JSON responses cleanly to render live graph state in the UI.',
+            'Supported reliable communication between the web layer and agent services.'
+          ]
+        },
+        arch: {
+          title: 'Local Offline AI Agent Ecosystem',
+          summary: 'Collaborated within an open-source, 100% offline voice agent repository designed for privacy and local execution.',
+          bullets: [
+            'Integrates Whisper speech-to-text, Ollama local LLMs, and Piper neural TTS.',
+            'Backed by LanceDB + BGE-M3 semantic memory and a read-only SQLite graph mirror.',
+            'Open-source repository hosted at github.com/Skyh-23/Emily-Agent23.'
+          ]
+        }
+      };
+
+      const PROFILE_SNIPPETS = {
+        js: `export const developer = {\n  name: "Tejas Sumra",\n  role: "Frontend Developer",\n  location: "Bhavnagar, Gujarat",\n  education: "Diploma in IT (GMIU)",\n  stack: [\n    "HTML5", "CSS3", "JavaScript",\n    "React.js", "Tailwind CSS", "Bootstrap"\n  ],\n  openSource: "Skyh-23/Emily-Agent23",\n  languages: ["English", "Hindi", "Gujarati"]\n};`,
+        json: `{\n  "name": "Tejas Sumra",\n  "role": "Frontend Developer",\n  "location": "Bhavnagar, Gujarat, India",\n  "phone": "+91 9428287574",\n  "email": "tejasthefighter09@gmail.com",\n  "github": "github.com/tejasthefigher",\n  "education": "Diploma in Information Technology",\n  "university": "Gyanmanjari Innovative University"\n}`
+      };
+
+      // --- Toast Utility ---
+      let toastTimer = null;
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove('toast-exit');
+        toastEl.classList.add('toast-enter');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('toast-enter');
+          toastEl.classList.add('toast-exit');
+        }, 2400);
+      }
+
+      // --- Clipboard Helper (Sandbox-Safe Fallback) ---
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(label || 'Copied to clipboard');
+          }).catch(function () {
+            fallbackCopy(text, label);
+          });
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(label || 'Copied to clipboard');
+        } catch (e) {
+          showToast('Copy failed — please select manually');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // --- Theme Toggle ---
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+
+      function applyTheme(dark) {
+        if (dark) {
+          htmlEl.classList.add('dark');
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+        } else {
+          htmlEl.classList.remove('dark');
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+        }
+      }
+
+      let isDark = false;
+      try {
+        const saved = localStorage.getItem('tejas_portfolio_theme');
+        isDark = saved === 'dark';
+      } catch (e) {
+        isDark = false;
+      }
+      applyTheme(isDark);
+
+      themeBtn.addEventListener('click', function () {
+        isDark = !isDark;
+        applyTheme(isDark);
+        try {
+          localStorage.setItem('tejas_portfolio_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // --- Mobile Menu ---
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', function () {
+        const open = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!open));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // --- Code Profile Tabs ---
+      const codeBody = document.getElementById('code-profile-body');
+      const profileFilename = document.getElementById('profile-filename');
+      const codeTabs = document.querySelectorAll('.code-tab');
+
+      function renderCodeTab(fmt) {
+        codeBody.textContent = PROFILE_SNIPPETS[fmt];
+        profileFilename.textContent = fmt === 'js' ? 'tejas.config.js' : 'tejas.profile.json';
+        codeTabs.forEach(function (btn) {
+          const active = btn.getAttribute('data-code-format') === fmt;
+          btn.className = active
+            ? 'code-tab px-2 py-0.5 rounded text-xs font-mono font-semibold bg-indigo-600 text-white'
+            : 'code-tab px-2 py-0.5 rounded text-xs font-mono font-semibold text-slate-400 hover:text-white';
+        });
+      }
+      codeTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderCodeTab(btn.getAttribute('data-code-format'));
+        });
+      });
+      renderCodeTab('js');
+
+      // --- Skills Filter ---
+      const skillsGrid = document.getElementById('skills-grid');
+      const skillFilterBtns = document.querySelectorAll('.skill-filter-btn');
+
+      function renderSkills(filter) {
+        const items = filter === 'all' ? SKILLS : SKILLS.filter(function (s) { return s.category === filter; });
+        skillsGrid.innerHTML = items.map(function (skill) {
+          return (
+            '<div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors">' +
+              '<div class="flex items-center justify-between gap-2 mb-2">' +
+                '<h3 class="font-bold text-slate-900 dark:text-white text-base">' + skill.name + '</h3>' +
+                '<span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 text-[11px] font-semibold uppercase">' + skill.category + '</span>' +
+              '</div>' +
+              '<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">' + skill.detail + '</p>' +
+            '</div>'
+          );
+        }).join('');
+
+        skillFilterBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-filter') === filter;
+          btn.className = active
+            ? 'skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition-colors'
+            : 'skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition-colors';
+        });
+      }
+      skillFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderSkills(btn.getAttribute('data-filter'));
+        });
+      });
+      renderSkills('all');
+
+      // --- Project Contribution Tabs ---
+      const projectPanel = document.getElementById('project-tab-panel');
+      const projectTabBtns = document.querySelectorAll('.project-tab-btn');
+
+      function renderProjectTab(key) {
+        const data = PROJECT_TABS[key];
+        const listHtml = data.bullets.map(function (b) {
+          return '<li class="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300">' +
+            '<span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400 shrink-0"></span>' +
+            '<span>' + b + '</span>' +
+          '</li>';
+        }).join('');
+
+        projectPanel.innerHTML =
+          '<h4 class="text-base font-bold text-slate-900 dark:text-white">' + data.title + '</h4>' +
+          '<p class="text-sm text-slate-600 dark:text-slate-300">' + data.summary + '</p>' +
+          '<ul class="space-y-2 pt-1">' + listHtml + '</ul>';
+
+        projectTabBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-project-tab') === key;
+          btn.className = active
+            ? 'project-tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white transition-colors'
+            : 'project-tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors';
+        });
+      }
+      projectTabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderProjectTab(btn.getAttribute('data-project-tab'));
+        });
+      });
+      renderProjectTab('ui');
+
+      // --- Copy Buttons ---
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          copyText(btn.getAttribute('data-copy'), btn.getAttribute('data-copy-label'));
+        });
+      });
+
+      // --- Contact Form ---
+      const form = document.getElementById('contact-form');
+      const nameInput = document.getElementById('sender-name');
+      const subjectInput = document.getElementById('sender-subject');
+      const msgInput = document.getElementById('sender-message');
+      const formError = document.getElementById('form-error');
+      const formSuccess = document.getElementById('form-success');
+      const mailtoLaunch = document.getElementById('mailto-launch');
+      const copyDraftBtn = document.getElementById('copy-draft-btn');
+
+      function buildDraft() {
+        const name = nameInput.value.trim();
+        const subject = subjectInput.value.trim();
+        const message = msgInput.value.trim();
+        if (!name || !subject || !message) {
+          formError.textContent = 'Please fill in your name, subject, and message.';
+          formError.classList.remove('hidden');
+          formSuccess.classList.add('hidden');
+          return null;
+        }
+        formError.classList.add('hidden');
+        const body = 'Hi Tejas,\n\n' + message + '\n\nBest regards,\n' + name;
+        const mailto = 'mailto:tejasthefighter09@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        return { subject: subject, body: body, mailto: mailto };
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const draft = buildDraft();
+        if (!draft) return;
+        mailtoLaunch.setAttribute('href', draft.mailto);
+        formSuccess.classList.remove('hidden');
+        showToast('Email draft ready');
+      });
+
+      copyDraftBtn.addEventListener('click', function () {
+        const draft = buildDraft();
+        if (!draft) return;
+        copyText('To: tejasthefighter09@gmail.com\nSubject: ' + draft.subject + '\n\n' + draft.body, 'Message draft copied');
+      });
+    })();
+  </script>
+</body>
+</html>
